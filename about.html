@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="了解北京蜉蝣一粟科技有限公司 — 2025年成立的原创独立游戏开发商，深耕中式文化题材。" />
+  <title>关于我们 | 蜉蝣一粟科技</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .intro-block {
+      background: var(--bg-card);
+      border: 3px solid var(--neon-blue);
+      box-shadow: 6px 6px 0 var(--neon-dim);
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .intro-block::before {
+      content: '// INFO';
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--neon-blue);
+      position: absolute;
+      top: -0.85rem;
+      left: 1rem;
+      background: var(--bg-deep);
+      padding: 0 0.5rem;
+    }
+
+    .intro-block p {
+      color: var(--pixel-gray);
+      line-height: 2;
+      margin-bottom: 1.1rem;
+      font-size: 1rem;
+    }
+
+    .intro-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro-block strong {
+      color: var(--amber);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .value-card {
+      background: var(--bg-card);
+      border: 3px solid var(--amber);
+      box-shadow: 4px 4px 0 var(--amber-dim);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.15s steps(2), box-shadow 0.15s steps(2);
+    }
+
+    .value-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0 var(--amber-dim);
+    }
+
+    .value-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .value-card h3 {
+      font-family: var(--font-pixel);
+      font-size: 0.65rem;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .value-card p {
+      font-size: 0.95rem;
+      color: var(--pixel-gray);
+      line-height: 1.8;
+    }
+
+    .team-section {
+      background: var(--bg-panel);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 3px solid var(--neon-blue);
+      box-shadow: 4px 4px 0 var(--neon-dim);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      background: var(--bg-panel);
+      border: 3px solid var(--amber);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .team-card h3 {
+      font-family: var(--font-pixel);
+      font-size: 0.6rem;
+      color: var(--pixel-white);
+      margin-bottom: 0.4rem;
+    }
+
+    .team-card .role {
+      font-family: var(--font-pixel);
+      font-size: 0.45rem;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+    }
+
+    .team-card p {
+      font-size: 0.9rem;
+      color: var(--pixel-gray);
+      line-height: 1.7;
+    }
+
+    .philosophy-section {
+      background: var(--bg-dark);
+    }
+
+    .philosophy-quote {
+      background: var(--bg-card);
+      border-left: 6px solid var(--neon-blue);
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.1);
+      padding: 2.5rem 3rem;
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .philosophy-quote::before {
+      content: '"';
+      font-size: 6rem;
+      color: rgba(0, 200, 255, 0.1);
+      font-family: Georgia, serif;
+      position: absolute;
+      top: -1rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .philosophy-quote p {
+      font-family: var(--font-pixel);
+      font-size: 0.8rem;
+      color: var(--neon-blue);
+      line-height: 2.2;
+      letter-spacing: 0.1em;
+      text-shadow: 0 0 8px rgba(0, 200, 255, 0.4);
+    }
+
+    .philosophy-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--pixel-gray);
+    }
+
+    @media (max-width: 768px) {
+
+      .values-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .philosophy-quote {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <div class="page-hero">
+    <h1>关于我们</h1>
+    <div class="pixel-divider" style="margin:1rem auto;"></div>
+    <p>小而不凡，粟暖人心 — 蜉蝣一粟的故事</p>
+  </div>
+
+  <!-- COMPANY INTRO -->
+  <section class="section" style="background:var(--bg-deep);">
+    <div class="container">
+      <p class="section-title reveal">// COMPANY PROFILE</p>
+      <h2
+        style="font-family:var(--font-pixel);font-size:clamp(0.9rem,2vw,1.2rem);color:var(--pixel-white);margin-bottom:0.75rem;"
+        class="reveal">公司介绍</h2>
+      <div class="pixel-divider reveal"></div>
+
+      <div class="intro-block reveal">
+        <p>
+          <strong>北京蜉蝣一粟科技有限公司</strong>，成立于2025年，是一家专注于原创独立游戏研发、数字内容创作与交互设计研究的创新型科技企业。公司以"小而精、专而深"为创作理念，深耕中式文化题材，致力于将传统文化、历史人文与现代游戏设计深度融合，打造兼具文化底蕴与趣味体验的精品游戏。
+        </p>
+        <p>
+          团队核心成员拥有丰富的游戏研发、学术研究与项目落地经验，熟练掌握多平台游戏开发技术，聚焦<strong>玩法创新、剧情叙事、美术质感与用户交互体验</strong>，在独立游戏、文化数字化、AI赋能创作等领域持续探索。公司坚持原创精神，注重作品的思想性与艺术性，推出多款面向PC、移动等多平台的优质游戏，以细腻表达与扎实品质收获玩家认可。
+        </p>
+        <p>
+          公司坚持"小而不凡，粟暖人心"的创作初心，不断推动游戏与文化、教育、科技的融合发展，用心打磨每一部作品，致力于成为国内独具特色与影响力的原创游戏内容提供商，用<strong>匠心与热爱</strong>，为玩家带来有温度、有记忆、有力量的游戏体验。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAME ORIGIN -->
+  <section class="section" style="background:var(--bg-panel);">
+    <div class="container">
+      <p class="section-title reveal">// COMPANY CULTURE</p>
+      <h2
+        style="font-family:var(--font-pixel);font-size:clamp(0.9rem,2vw,1.2rem);color:var(--pixel-white);margin-bottom:0.75rem;"
+        class="reveal"> 企业文化</h2>
+      <div class="pixel-divider amber reveal"></div>
+      <!-- <div class="intro-block reveal" 
+      style="border-color:var(--amber);box-shadow:6px 6px 0 var(--amber-dim);margin-bottom:0;">-->
+      <p
+        style="font-family:var(--font-pixel);font-size:1.0 rem;color:var(--amber);line-height:2.2;letter-spacing:0.1em;text-shadow:var(--shadow-amber);margin-bottom:1.5rem;">
+        寄蜉蝣于天地，渺沧海之一粟
+      </p>
+      <p>
+        "蜉蝣一粟"取自苏轼在被贬谪黄州期间创作的《赤壁赋》。"寄蜉蝣于天地，渺沧海之一粟"原本是苏轼的客人对人生短暂、人类力量渺小的感慨。苏轼劝慰道："客亦知夫水与月乎？逝者如斯，而未尝往也；盈虚者如彼，而卒莫消长也"。物质虽然很永恒，宇宙虽然很宏大，但是江水不停地流逝，没有变化；月亮时圆时缺，但最终没有增减。
+      </p>
+      <p>我们人类虽然像蜉蝣般短命，像粟米般渺小，但我们每个人，不管是什么样的原生家庭、出身背景与受教育水平，都可以用自己的主观能动性，去观察、思考、改造这个世界，去传承与创新我们的文明。</p>
+      <div class="philosophy-quote reveal">
+        <p
+          style="font-family:var(--font-pixel);font-size:1.0rem;color:var(--neon-blue);line-height:4.4;letter-spacing:0.2em;text-shadow:var(--shadow-blue);margin-top:1.5rem;">
+          "惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色，<br>取之无禁，用之不竭，是造物者之无尽藏也，而吾与子之所共适。"
+        </p>
+        <p style="font-family:var(--font-pixel);font-size:1.0rem;color:var(--pixel-gray);margin-top:1.5rem;">— 苏轼《赤壁赋》
+        </p>
+      </div>
+      <!-- </div> -->
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="section philosophy-section">
+    <div class="container">
+      <p class="section-title reveal">// PHILOSOPHY</p>
+      <h2
+        style="font-family:var(--font-pixel);font-size:clamp(0.9rem,2vw,1.2rem);color:var(--pixel-white);margin-bottom:0.75rem;"
+        class="reveal">创作理念</h2>
+      <div class="pixel-divider reveal"></div>
+      <div class="philosophy-quote reveal">
+        <p
+          style="font-family:var(--font-pixel);font-size:1.0rem;color:var(--neon-blue);line-height:4.4;letter-spacing:0.2em;text-shadow:var(--shadow-blue);margin-top:1.5rem;">
+          >
+          小而不凡，粟暖人心</p>
+      </div>
+      <p class="reveal" style="color:var(--pixel-gray);font-size:1rem;line-height:2;margin-top:1.5rem;">
+        蜉蝣虽微，其志高远；一粟虽小，温暖人心。我们相信，即便是体量精巧的独立游戏，也能承载深厚的文化内涵和动人的情感力量。我们以"小而精、专而深"的创作精神，在喧嚣的游戏市场中坚守匠心，用每一个细节，为玩家构筑有温度的游戏世界。
+      </p>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section" style="background:var(--bg-deep);">
+    <div class="container">
+      <p class="section-title reveal">// CORE VALUES</p>
+      <h2
+        style="font-family:var(--font-pixel);font-size:clamp(0.9rem,2vw,1.2rem);color:var(--pixel-white);margin-bottom:0.75rem;"
+        class="reveal">核心价值</h2>
+      <div class="pixel-divider amber reveal"></div>
+      <div class="values-grid">
+        <div class="value-card reveal" data-delay="0">
+          <span class="icon">🎨</span>
+          <h3>原创精神</h3>
+          <p>坚守100%原创理念，每款作品都源自团队的真实创意与文化热情，杜绝跟风，以独特思想塑造品牌。</p>
+        </div>
+        <div class="value-card reveal" data-delay="1">
+          <span class="icon">📜</span>
+          <h3>文化传承</h3>
+          <p>以游戏为载体，让玩家在娱乐中感受中华传统文化的魅力，推动文化数字化传播与创新演绎。</p>
+        </div>
+        <div class="value-card reveal" data-delay="2">
+          <span class="icon">💎</span>
+          <h3>品质至上</h3>
+          <p>宁愿精雕细琢一款精品，也不批量生产平庸之作，每位玩家的每一分钟游戏时光都值得被认真对待。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section team-section">
+    <div class="container">
+      <p class="section-title reveal">// TEAM</p>
+      <h2
+        style="font-family:var(--font-pixel);font-size:clamp(0.9rem,2vw,1.2rem);color:var(--pixel-white);margin-bottom:0.75rem;"
+        class="reveal">核心团队</h2>
+      <div class="pixel-divider reveal"></div>
+      <div class="team-grid">
+        <div class="team-card reveal" data-delay="0">
+          <div class="team-avatar">👨‍💻</div>
+          <h3>游戏研发团队</h3>
+          <div class="role">GAME DEVELOPER</div>
+          <p>拥有丰富多平台游戏研发经验，精通主流引擎与框架，专注于玩法创新与流畅的用户体验设计。</p>
+        </div>
+        <div class="team-card reveal" data-delay="1">
+          <div class="team-avatar">🎨</div>
+          <h3>美术创作团队</h3>
+          <div class="role">ART &amp; DESIGN</div>
+          <p>深谙中国传统美学与现代游戏美术设计，为每款游戏构建独特的视觉风格与艺术质感。</p>
+        </div>
+        <div class="team-card reveal" data-delay="2">
+          <div class="team-avatar">📖</div>
+          <h3>叙事内容团队</h3>
+          <div class="role">NARRATIVE &amp; CONTENT</div>
+          <p>学术研究背景与创作实践并重，专注于游戏剧情叙事构建与文化内涵挖掘，赋予作品思想深度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

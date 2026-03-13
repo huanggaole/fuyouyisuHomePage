@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="蜉蝣一粟作品案例 — 本草归元录、孤独勇者之旅、契约爱情，原创独立游戏精品展示。" />
+  <title>作品案例 | 蜉蝣一粟科技</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .works-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      background: var(--bg-card);
+      border: 3px solid var(--neon-blue);
+      box-shadow: 8px 8px 0 rgba(0, 200, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .work-item.reverse {
+      border-color: var(--amber);
+      box-shadow: 8px 8px 0 rgba(255, 184, 0, 0.2);
+    }
+
+    .work-item-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/9;
+      object-fit: contain;
+      background: var(--bg-deep);
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .work-item-body {
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .work-item-num {
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--pixel-gray);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+
+    .work-item-title {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.85rem, 2.2vw, 1.2rem);
+      color: var(--amber);
+      text-shadow: var(--shadow-amber);
+      margin-bottom: 0.4rem;
+    }
+
+    .work-item.reverse .work-item-title {
+      color: var(--neon-blue);
+      text-shadow: var(--shadow-blue);
+    }
+
+    .work-item-en {
+      font-family: var(--font-pixel);
+      font-size: 0.45rem;
+      color: var(--pixel-gray);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.15em;
+    }
+
+    .work-item-desc {
+      font-size: 0.95rem;
+      color: var(--pixel-gray);
+      line-height: 2;
+      margin-bottom: 1.5rem;
+    }
+
+    .work-item-meta {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .work-item-detail {
+      background: var(--bg-panel);
+      border: 2px solid rgba(0, 200, 255, 0.2);
+      padding: 0.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-item.reverse .work-item-detail {
+      border-color: rgba(255, 184, 0, 0.2);
+    }
+
+    .work-item-detail table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .work-item-detail td {
+      font-family: var(--font-pixel);
+      font-size: 0.9rem;
+      padding: 0.4rem 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .work-item-detail td:first-child {
+      color: var(--pixel-gray);
+      width: 40%;
+    }
+
+    .work-item-detail td:last-child {
+      color: var(--pixel-white);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .upcoming-card {
+      background: var(--bg-card);
+      border: 3px dashed rgba(0, 200, 255, 0.3);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .upcoming-card h3 {
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      color: var(--pixel-gray);
+      margin-bottom: 1rem;
+      animation: blink 2s step-end infinite;
+    }
+
+    .upcoming-card p {
+      color: var(--pixel-gray);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .work-item {
+        grid-template-columns: 1fr;
+      }
+
+      .work-item-img {
+        min-height: 200px;
+      }
+
+      .work-item-body {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <div class="page-hero">
+    <h1>作品案例</h1>
+    <div class="pixel-divider" style="margin:1rem auto;"></div>
+    <p>每一部作品，都是一段有温度、有记忆、有力量的旅程</p>
+  </div>
+
+  <section class="section" style="background:var(--bg-deep);">
+    <div class="container">
+      <div class="works-showcase">
+
+        <!-- WORK 1 -->
+        <div class="work-item reveal">
+          <img src="assets/games/game1.png" alt="本草归元录" class="work-item-img" />
+          <div class="work-item-body">
+            <p class="work-item-num">// WORK.01</p>
+            <h2 class="work-item-title">本草归元录</h2>
+            <p class="work-item-en">BEN CAO GUI YUAN LU</p>
+            <p class="work-item-desc">
+              《本草归元录》是一款融合古风韵味与深度经营策略的游戏，它将玩家带入一个充满神秘与奇幻的中医药世界。在这里，你不仅是医者，更是探索者、经营者和传承者，每一刻都在书写着属于自己的本草传奇。</p>
+            <div class="work-item-meta">
+              <span class="tag">PC</span>
+              <span class="tag">Steam</span>
+              <span class="tag amber">EA版</span>
+              <span class="tag amber">经营策略</span>
+            </div>
+            <div class="work-item-detail">
+              <table>
+                <tr>
+                  <td>开发状态</td>
+                  <td>🟢 Steam EA 已上线</td>
+                </tr>
+                <tr>
+                  <td>平台</td>
+                  <td>PC / Steam</td>
+                </tr>
+                <tr>
+                  <td>类型</td>
+                  <td>经营策略 / 中医文化</td>
+                </tr>
+              </table>
+            </div>
+            <div class="btn-row">
+              <a href="https://store.steampowered.com/app/3014680/_/" target="_blank" rel="noopener noreferrer"
+                class="btn-pixel">[ 前往 Steam ]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WORK 2 -->
+        <div class="work-item reverse reveal">
+          <div class="work-item-body">
+            <p class="work-item-num">// WORK.02</p>
+            <h2 class="work-item-title">孤独勇者之旅</h2>
+            <p class="work-item-en">THE LONELY HERO&apos;S JOURNEY</p>
+            <p class="work-item-desc">《孤独勇者之旅》是一款复古像素风的 JRPG
+              游戏。几百年前，魔王入侵。学院、教会和骑士团，用三圣物镇压了魔物，将魔族封印到了异次元。然而，随着代际的交替，不知什么原因，往昔的封印减弱，魔物再次频频出现。勇者们前路迷茫，却勇往直前——这是一款关于成长、告别与自我发现的动人叙事。
+            </p>
+            <div class="work-item-meta">
+              <span class="tag">PC</span>
+              <span class="tag">Steam</span>
+              <span class="tag amber">JRPG</span>
+              <span class="tag amber">像素风</span>
+            </div>
+            <div class="work-item-detail">
+              <table>
+                <tr>
+                  <td>开发状态</td>
+                  <td>🟡 开发中</td>
+                </tr>
+                <tr>
+                  <td>平台</td>
+                  <td>PC / Steam</td>
+                </tr>
+                <tr>
+                  <td>类型</td>
+                  <td>角色扮演 / JRPG</td>
+                </tr>
+              </table>
+            </div>
+            <div class="btn-row">
+              <a href="https://store.steampowered.com/app/4280210/_/" target="_blank" rel="noopener noreferrer"
+                class="btn-pixel btn-amber">[ 前往 Steam ]</a>
+            </div>
+          </div>
+          <img src="assets/games/game2.png" alt="孤独勇者之旅" class="work-item-img" />
+        </div>
+
+        <!-- WORK 3 -->
+        <div class="work-item reveal">
+          <img src="assets/games/game3.png" alt="契约爱情" class="work-item-img" />
+          <div class="work-item-body">
+            <p class="work-item-num">// WORK.03</p>
+            <h2 class="work-item-title">契约爱情</h2>
+            <p class="work-item-en">CONTRACT LOVE</p>
+            <p class="work-item-desc">本作品为【橙戏AI工具】内测实验品，全AI打造角色、分镜、视频、音乐与配音。</p>
+            <div class="work-item-meta">
+              <span class="tag">橙光游戏</span>
+              <span class="tag amber">视觉小说</span>
+              <span class="tag amber">已完结</span>
+            </div>
+            <div class="work-item-detail">
+              <table>
+                <tr>
+                  <td>开发状态</td>
+                  <td>✅ 已完结</td>
+                </tr>
+                <tr>
+                  <td>平台</td>
+                  <td>橙光游戏平台</td>
+                </tr>
+                <tr>
+                  <td>类型</td>
+                  <td>视觉小说 / AI 实验</td>
+                </tr>
+              </table>
+            </div>
+            <div class="btn-row">
+              <a href="https://www.66rpg.com/game/1692687" target="_blank" rel="noopener noreferrer" class="btn-pixel">[
+                前往橙光试玩 ]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPCOMING -->
+        <div class="upcoming-card reveal">
+          <h3>[ ??? NEW PROJECT LOADING... ]</h3>
+          <p>更多精彩原创游戏正在酝酿中，敬请期待<br />关注我们获取第一手游戏资讯</p>
+          <div style="margin-top:1.5rem;">
+            <a href="contact.html" class="btn-pixel" style="margin-right:1rem;">[ 保持联系 ]</a>
+            <a href="news.html" class="btn-pixel btn-amber">[ 最新动态 ]</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

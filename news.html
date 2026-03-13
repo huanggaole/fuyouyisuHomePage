@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="蜉蝣一粟科技新闻动态 — 最新视频与公司动态。" />
+  <title>新闻动态 | 蜉蝣一粟科技</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .news-single {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .news-card-featured {
+      background: var(--bg-card);
+      border: 3px solid var(--neon-blue);
+      box-shadow: 8px 8px 0 var(--neon-dim);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+
+    .news-card-featured .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+
+    .news-card-featured .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .news-card-body {
+      padding: 2rem;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .news-date {
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--pixel-gray);
+      letter-spacing: 0.05em;
+    }
+
+    .news-category {
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      padding: 0.25rem 0.6rem;
+      border: 2px solid var(--amber);
+      color: var(--amber);
+    }
+
+    .news-badge {
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      padding: 0.25rem 0.6rem;
+      border: 2px solid var(--neon-blue);
+      color: var(--neon-blue);
+      animation: blink 2s step-end infinite;
+    }
+
+    .news-card-featured h2 {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      color: var(--pixel-white);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .news-card-featured p {
+      font-size: 1rem;
+      color: var(--pixel-gray);
+      line-height: 1.9;
+      margin-bottom: 1.25rem;
+    }
+
+    .news-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-pixel);
+      font-size: 0.6rem;
+      color: var(--neon-blue);
+      border: 2px solid var(--neon-blue);
+      padding: 0.6rem 1.2rem;
+      transition: var(--transition);
+      letter-spacing: 0.05em;
+    }
+
+    .news-link-btn:hover {
+      background: var(--neon-blue);
+      color: var(--bg-deep);
+      box-shadow: var(--shadow-blue);
+    }
+
+    .bilibili-logo {
+      font-size: 1.1rem;
+    }
+
+    .coming-soon {
+      background: var(--bg-card);
+      border: 3px dashed rgba(0, 200, 255, 0.3);
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .coming-soon p {
+      font-family: var(--font-pixel);
+      font-size: 0.6rem;
+      color: var(--pixel-gray);
+      letter-spacing: 0.08em;
+      animation: blink 2s step-end infinite;
+    }
+
+    .coming-soon span {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--pixel-gray);
+      font-family: var(--font-body);
+      animation: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <div class="page-hero">
+    <h1>新闻动态</h1>
+    <div class="pixel-divider" style="margin:1rem auto;"></div>
+    <p>最新游戏资讯与公司动态</p>
+  </div>
+
+  <section class="section" style="background:var(--bg-deep);">
+    <div class="container">
+      <div class="news-single">
+
+        <div class="news-card-featured reveal">
+          <div class="video-wrap"
+            style="height:auto; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; background:#000;">
+            <img src="assets/news/QiJi.jpg" alt="奇迹创坛" style="width:100%; height:100%; object-fit:contain;" />
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-badge">▶ 最新发布</span>
+              <span class="news-date">2025-06-08</span>
+              <span class="news-category">公司动态</span>
+            </div>
+            <h2>奇迹创坛春季创业营毕业</h2>
+            <p>蜉蝣一粟游戏在奇迹创坛完成为期三个月的创业营，顺利毕业成为25年春季入营校友。</p>
+            <p>路演日物料及回放，请点击：</p>
+            <a href="https://zzrjeszb5i.feishu.cn/docx/I7FRdKkcToI8QCxJ5nrcNJssnXf" target="_blank"
+              rel="noopener noreferrer" class="news-link-btn">
+              [ 奇迹创坛25年春季创业营 × 蜉蝣一粟 ]
+            </a>
+          </div>
+        </div>
+
+        <div class="news-card-featured reveal">
+          <!-- Bilibili embed: BV1X1T2zXEbt -->
+          <div class="video-wrap">
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV1X1T2zXEbt&page=1&autoplay=0&high_quality=1"
+              scrolling="no" frameborder="no" allowfullscreen="true" allow="autoplay; fullscreen" title="蜉蝣一粟 — 最新视频">
+            </iframe>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-date">2025-06-07</span>
+              <span class="news-category">官方视频</span>
+            </div>
+            <h2>蜉蝣一粟 — 公司简介</h2>
+            <p>欢迎关注蜉蝣一粟最新动态！点击播放观看我们的官方视频，了解我们的游戏与创作理念。</p>
+            <a href="https://www.bilibili.com/video/BV1X1T2zXEbt" target="_blank" rel="noopener noreferrer"
+              class="news-link-btn">
+              <span class="bilibili-logo">📺</span>
+              [ 在 Bilibili 观看 ]
+            </a>
+          </div>
+        </div>
+
+        <div class="news-card-featured reveal">
+          <!-- Bilibili embed: BV1TuTJzeEKi -->
+          <div class="video-wrap">
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV1TuTJzeEKi&page=1&autoplay=0&high_quality=1"
+              scrolling="no" frameborder="no" allowfullscreen="true" allow="autoplay; fullscreen"
+              title="蜉蝣一粟 — 对游戏工业未来发展方向的预测">
+            </iframe>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-date">2025-06-04</span>
+              <span class="news-category">官方视频</span>
+            </div>
+            <h2>蜉蝣一粟 — 对游戏工业未来发展方向的预测</h2>
+            <p>蜉蝣一粟最新B站动态，欢迎点击观看。</p>
+            <a href="https://www.bilibili.com/video/BV1TuTJzeEKi" target="_blank" rel="noopener noreferrer"
+              class="news-link-btn">
+              <span class="bilibili-logo">📺</span>
+              [ 在 Bilibili 观看 ]
+            </a>
+          </div>
+        </div>
+
+        <div class="news-card-featured reveal">
+          <!-- Bilibili embed: BV1EL5BzoEXc -->
+          <div class="video-wrap">
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV1EL5BzoEXc&page=1&autoplay=0&high_quality=1"
+              scrolling="no" frameborder="no" allowfullscreen="true" allow="autoplay; fullscreen"
+              title="蜉蝣一粟 — 为什么游戏会成为自我表达的媒介">
+            </iframe>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-date">2025-04-17</span>
+              <span class="news-category">官方视频</span>
+            </div>
+            <h2>蜉蝣一粟 — 为什么游戏会成为自我表达的媒介</h2>
+            <p>蜉蝣一粟最新B站动态，欢迎点击观看。</p>
+            <a href="https://www.bilibili.com/video/BV1EL5BzoEXc" target="_blank" rel="noopener noreferrer"
+              class="news-link-btn">
+              <span class="bilibili-logo">📺</span>
+              [ 在 Bilibili 观看 ]
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

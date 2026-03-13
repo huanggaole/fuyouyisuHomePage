@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="联系蜉蝣一粟科技 — 商务合作、玩家反馈或加入我们，欢迎来信。" />
+  <title>联系我们 | 蜉蝣一粟科技</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-wrap {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-info-card {
+      background: var(--bg-card);
+      border: 3px solid var(--neon-blue);
+      box-shadow: 6px 6px 0 var(--neon-dim);
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-info-card h3 {
+      font-family: var(--font-pixel);
+      font-size: 0.7rem;
+      color: var(--neon-blue);
+      margin-bottom: 2rem;
+      text-shadow: var(--shadow-blue);
+      letter-spacing: 0.08em;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid rgba(0, 200, 255, 0.12);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      width: 2.5rem;
+      text-align: center;
+    }
+
+    .info-text h4 {
+      font-family: var(--font-pixel);
+      font-size: 0.55rem;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    .info-text p {
+      font-size: 1rem;
+      color: var(--pixel-gray);
+      line-height: 1.8;
+    }
+
+    .info-text a {
+      color: var(--neon-blue);
+      font-size: 1rem;
+      word-break: break-all;
+    }
+
+    .info-text a:hover {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
+
+    .collab-card {
+      background: var(--bg-card);
+      border: 3px solid rgba(255, 184, 0, 0.5);
+      padding: 2rem;
+    }
+
+    .collab-card p.label {
+      font-family: var(--font-pixel);
+      font-size: 0.55rem;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .collab-card ul {
+      padding-left: 0;
+    }
+
+    .collab-card ul li {
+      font-size: 1rem;
+      color: var(--pixel-gray);
+      line-height: 2;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .collab-card ul li::before {
+      content: '▶';
+      color: var(--neon-blue);
+      position: absolute;
+      left: 0;
+      font-size: 0.6rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <div class="page-hero">
+    <h1>联系我们</h1>
+    <div class="pixel-divider" style="margin:1rem auto;"></div>
+    <p>无论是商务合作、玩家反馈还是加入我们，欢迎来信</p>
+  </div>
+
+  <section class="section" style="background:var(--bg-deep);">
+    <div class="container">
+      <div class="contact-wrap">
+
+        <div class="contact-info-card reveal">
+          <h3>// CONTACT INFO</h3>
+          <div class="info-row">
+            <span class="info-icon">🏢</span>
+            <div class="info-text">
+              <h4>公司名称</h4>
+              <p>北京蜉蝣一粟科技有限公司</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">📧</span>
+            <div class="info-text">
+              <h4>电子邮件</h4>
+              <a href="mailto:huangcola@hotmail.com">huangcola@hotmail.com</a>
+              <p style="margin-top:0.4rem;font-size:0.9rem;">欢迎通过邮件与我们取得联系，我们将尽快回复。</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">🧑</span>
+            <div class="info-text">
+              <h4>创始人主页</h4>
+              <a href="http://www.huanggaole.com">http://www.huanggaole.com</a>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="contact-info-card reveal">
+          <h3>// COOPERATION WELCOME</h3>
+          <ul>
+            <li>游戏发行与联合运营合作</li>
+            <li>文化IP授权与内容合作</li>
+            <li>技术合作与联合研发</li>
+            <li>媒体宣发与内容合作</li>
+            <li>加入我们 / 人才合作</li>
+          </ul>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

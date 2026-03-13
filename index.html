@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="北京蜉蝣一粟科技有限公司 — 专注原创独立游戏研发、数字内容创作与中式文化融合的精品游戏开发商。小而不凡，粟暖人心。" />
+  <meta name="keywords" content="独立游戏,中国文化游戏,像素游戏,蜉蝣一粟,原创游戏,本草归元录,孤独的勇者之旅,契约爱情" />
+  <meta property="og:title" content="蜉蝣一粟科技 | 原创独立游戏开发商" />
+  <meta property="og:description" content="小而不凡，粟暖人心。专注中式文化题材的精品独立游戏。" />
+  <title>蜉蝣一粟科技 | 原创独立游戏开发商</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- INDEX-SPECIFIC ---- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg-deep);
+      padding: var(--nav-h) 2rem 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-bg.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      image-rendering: pixelated;
+    }
+
+    #star-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      animation: fadeInUp 1s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-pixel);
+      font-size: 0.6rem;
+      color: var(--amber);
+      border: 2px solid var(--amber);
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.15em;
+      box-shadow: 0 0 8px var(--amber);
+      animation: blink 2s step-end infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-pixel);
+      font-size: clamp(1.8rem, 5.5vw, 3.5rem);
+      color: var(--neon-blue);
+      text-shadow: var(--shadow-blue);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      animation: neonPulse 4s ease-in-out infinite;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.6rem, 1.8vw, 0.9rem);
+      color: var(--amber);
+      text-shadow: var(--shadow-amber);
+      margin-bottom: 2.5rem;
+      min-height: 1.8em;
+      letter-spacing: 0.15em;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--pixel-gray);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 2;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--pixel-gray);
+      letter-spacing: 0.1em;
+      animation: float 2s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .hero-scroll::before {
+      content: '▼';
+      display: block;
+      text-align: center;
+      color: var(--neon-blue);
+      font-size: 0.7rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      background: var(--bg-panel);
+      border-top: 3px solid var(--neon-blue);
+      border-bottom: 3px solid var(--neon-blue);
+      padding: 2rem;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 0.5rem;
+    }
+
+    .stat-count {
+      font-family: var(--font-pixel);
+      font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+      color: var(--amber);
+      text-shadow: var(--shadow-amber);
+      display: block;
+    }
+
+    .stat-label {
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--pixel-gray);
+      margin-top: 0.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* About Section */
+    .about-section {
+      background: var(--bg-dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-pixel-art .pixel-char {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      aspect-ratio: 1;
+      background: var(--bg-card);
+      border: 3px solid var(--neon-blue);
+      box-shadow: 6px 6px 0 var(--neon-dim), var(--shadow-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-pixel-art .pixel-char::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg,
+          rgba(0, 200, 255, 0.03) 0px, rgba(0, 200, 255, 0.03) 2px,
+          transparent 2px, transparent 10px);
+    }
+
+    .about-text h2 {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      color: var(--pixel-white);
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .about-text p {
+      color: var(--pixel-gray);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .about-tags {
+      margin: 1.5rem 0;
+    }
+
+    /* Works Section */
+    .works-section {
+      background: var(--bg-deep);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 3px solid var(--neon-blue);
+      box-shadow: 6px 6px 0 rgba(0, 200, 255, 0.2);
+      overflow: hidden;
+      transition: transform 0.15s steps(2), box-shadow 0.15s steps(2);
+      cursor: pointer;
+    }
+
+    .work-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 10px 10px 0 rgba(0, 200, 255, 0.3), var(--shadow-blue);
+    }
+
+    .work-card-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      image-rendering: pixelated;
+      display: block;
+      border-bottom: 3px solid var(--neon-blue);
+    }
+
+    .work-card-body {
+      padding: 1.25rem;
+    }
+
+    .work-card-title {
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      color: var(--amber);
+      margin-bottom: 0.6rem;
+      text-shadow: 0 0 6px rgba(255, 184, 0, 0.5);
+    }
+
+    .work-card-desc {
+      font-size: 0.95rem;
+      color: var(--pixel-gray);
+      margin-bottom: 0.75rem;
+      line-height: 1.8;
+    }
+
+    /* Features Section */
+    .features-section {
+      background: var(--bg-panel);
+      position: relative;
+    }
+
+    .features-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(90deg,
+          var(--amber) 0, var(--amber) 8px,
+          transparent 8px, transparent 16px);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 3px solid var(--amber);
+      box-shadow: 4px 4px 0 var(--amber-dim);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.15s steps(2), box-shadow 0.15s steps(2);
+    }
+
+    .feature-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0 var(--amber-dim), var(--shadow-amber);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .feature-title {
+      font-family: var(--font-pixel);
+      font-size: 0.7rem;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: var(--pixel-gray);
+      line-height: 1.8;
+    }
+
+    /* CTA section */
+    .cta-section {
+      background: var(--bg-dark);
+      text-align: center;
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before,
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 3px solid rgba(0, 200, 255, 0.1);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .cta-section::before {
+      top: -50px;
+      left: -50px;
+    }
+
+    .cta-section::after {
+      bottom: -50px;
+      right: -50px;
+      animation-delay: 2s;
+    }
+
+    .cta-title {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.85rem, 2vw, 1.2rem);
+      color: var(--neon-blue);
+      text-shadow: var(--shadow-blue);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-desc {
+      color: var(--pixel-gray);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <canvas id="star-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">▶ PLAYER ONE READY ◀</div>
+      <h1 class="hero-title">
+        <span>蜉蝣一粟</span>
+        <span>科&nbsp;&nbsp;技</span>
+      </h1>
+      <p class="hero-sub">
+        <span id="tagline-type" data-text="小而不凡，粟暖人心"></span><span class="cursor-blink"></span>
+      </p>
+      <p class="hero-desc">
+        北京蜉蝣一粟科技有限公司，专注原创独立游戏研发，<br />
+        深耕中式文化题材，以匠心与热爱打造有温度的游戏体验。
+      </p>
+      <div class="hero-btns">
+        <a href="works.html" class="btn-pixel">[ 探索我们的世界 ]</a>
+        <a href="about.html" class="btn-pixel btn-amber">[ 了解我们 ]</a>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL DOWN</div>
+  </section>
+
+  <!-- STATS BAR 
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item reveal" data-delay="0">
+        <span class="stat-count" data-target="3" data-suffix="+">0</span>
+        <span class="stat-label">精品游戏作品</span>
+      </div>
+      <div class="stat-item reveal" data-delay="1">
+        <span class="stat-count" data-target="3" data-suffix="+">0</span>
+        <span class="stat-label">发行平台</span>
+      </div>
+      <div class="stat-item reveal" data-delay="2">
+        <span class="stat-count" data-target="2025" data-suffix="">0</span>
+        <span class="stat-label">成立年份</span>
+      </div>
+      <div class="stat-item reveal" data-delay="3">
+        <span class="stat-count" data-target="100" data-suffix="%">0</span>
+        <span class="stat-label">原创精神</span>
+      </div>
+    </div>
+  </div>
+  -->
+
+  <!-- ABOUT SECTION -->
+  <section class="section about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-pixel-art reveal">
+          <div class="pixel-char">
+            <img src="assets/logo.png" alt="Logo" />
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="section-title">// ABOUT US</p>
+          <h2>公司简介</h2>
+          <div class="pixel-divider"></div>
+          <p>
+            北京蜉蝣一粟科技有限公司成立于2025年，是一家专注于<strong style="color:var(--amber)">原创独立游戏研发</strong>、数字内容创作与交互设计研究的创新型科技企业。
+          </p>
+          <p>
+            公司以"小而精、专而深"为创作理念，深耕中式文化题材，致力于将<strong
+              style="color:var(--neon-blue)">传统文化、历史人文</strong>与现代游戏设计深度融合，打造兼具文化底蕴与趣味体验的精品游戏。
+          </p>
+          <div class="about-tags">
+            <span class="tag">独立游戏</span>
+            <span class="tag">中式文化</span>
+            <span class="tag amber">AI赋能</span>
+            <span class="tag amber">多平台</span>
+            <span class="tag">数字内容</span>
+          </div>
+          <a href="about.html" class="btn-pixel" style="margin-top:1rem;">[ 了解更多 →]</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS SECTION -->
+  <section class="section works-section">
+    <div class="container">
+      <p class="section-title reveal">// FEATURED WORKS</p>
+      <h2
+        style="font-family:var(--font-pixel);font-size:clamp(0.9rem,2.5vw,1.2rem);color:var(--pixel-white);margin-bottom:0.75rem;"
+        class="reveal">精选作品</h2>
+      <div class="pixel-divider reveal"></div>
+      <p class="section-subtitle reveal">每一部作品，都是一段有温度、有记忆、有力量的旅程。</p>
+
+      <div class="works-grid">
+        <div class="work-card reveal" data-delay="0">
+          <img src="assets/games/game1.png" alt="本草归元录" class="work-card-thumb" />
+          <div class="work-card-body">
+            <h3 class="work-card-title">本草归元录</h3>
+            <p class="work-card-desc">融合古风韵味与深度经营策略的游戏，将玩家带入神秘奇幻的中医药世界。你不仅是医者，更是探索者、经营者和传承者，书写属于自己的本草传奇。</p>
+            <span class="tag">PC</span>
+            <span class="tag">Steam</span>
+            <span class="tag amber">EA</span>
+          </div>
+        </div>
+        <div class="work-card reveal" data-delay="1">
+          <img src="assets/games/game2.png" alt="孤独的勇者之旅" class="work-card-thumb" />
+          <div class="work-card-body">
+            <h3 class="work-card-title">孤独的勇者之旅</h3>
+            <p class="work-card-desc">复古像素风 JRPG。封印减弱，魔物再现，前路迷茫，却勇往直前。关于成长、告别与自我发现的动人叙事。</p>
+            <span class="tag">PC</span>
+            <span class="tag">Steam</span>
+            <span class="tag amber">JRPG</span>
+          </div>
+        </div>
+        <div class="work-card reveal" data-delay="2">
+          <img src="assets/games/game3.png" alt="契约爱情" class="work-card-thumb" />
+          <div class="work-card-body">
+            <h3 class="work-card-title">契约爱情</h3>
+            <p class="work-card-desc">【橙戏AI工具】内测实验品，全AI打造角色、分镜、视频、音乐与配音的创新像素风恋爱叙事游戏。</p>
+            <span class="tag">橙光</span>
+            <span class="tag amber">视觉小说</span>
+            <span class="tag amber">已完结</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;" class="reveal">
+        <a href="works.html" class="btn-pixel">[ 查看全部作品 ]</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="section features-section">
+    <div class="container">
+      <p class="section-title reveal">// WHY US</p>
+      <h2
+        style="font-family:var(--font-pixel);font-size:clamp(0.9rem,2.5vw,1.2rem);color:var(--pixel-white);margin-bottom:0.75rem;"
+        class="reveal">我们的优势</h2>
+      <div class="pixel-divider amber reveal"></div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal" data-delay="0">
+          <span class="feature-icon">🎮</span>
+          <h3 class="feature-title">原创精神</h3>
+          <p class="feature-desc">坚守原创理念，每款游戏都凝聚团队心血，拒绝跟风，用独特的创意与思想性塑造品牌价值。</p>
+        </div>
+        <div class="feature-card reveal" data-delay="1">
+          <span class="feature-icon">☯️</span>
+          <h3 class="feature-title">文化融合</h3>
+          <p class="feature-desc">深耕中式文化题材，将传统文化与现代游戏设计深度融合，让玩家在游戏中感受文化之美。</p>
+        </div>
+        <div class="feature-card reveal" data-delay="2">
+          <span class="feature-icon">📱</span>
+          <h3 class="feature-title">多平台发行</h3>
+          <p class="feature-desc">熟练掌握PC、移动等多平台开发技术，确保最优质的跨平台游戏体验。</p>
+        </div>
+        <div class="feature-card reveal" data-delay="3">
+          <span class="feature-icon">🤖</span>
+          <h3 class="feature-title">AI赋能创作</h3>
+          <p class="feature-desc">积极探索AI在游戏研发中的应用，以技术驱动内容创新，在独立游戏赛道上保持前沿竞争力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div style="position:relative;z-index:2;">
+      <p class="cta-title reveal">[ PRESS START TO JOIN US ]</p>
+      <p class="cta-desc reveal">无论你是玩家、合作伙伴还是同行者，欢迎与我们共同探索游戏与文化的无限可能。</p>
+      <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn-pixel">[ 联系我们 ]</a>
+        <a href="news.html" class="btn-pixel btn-amber">[ 最新动态 ]</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
